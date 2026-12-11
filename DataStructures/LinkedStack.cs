@@ -4,11 +4,7 @@ using System.Collections.Generic;
 
 namespace BankAccountManagementSystem.DataStructures
 {
-    /// <summary>
-    /// Generic stack (LIFO) built on linked nodes (Module 5).
-    /// Used for the Undo feature: every new operation is pushed, Undo pops the latest one.
-    /// Push, Pop and Peek are all O(1).
-    /// </summary>
+  
     public class LinkedStack<T> : IEnumerable<T>
     {
         private SinglyNode<T> top;
@@ -52,7 +48,6 @@ namespace BankAccountManagementSystem.DataStructures
             Count = 0;
         }
 
-        /// <summary>Enumerates from the top of the stack down to the bottom.</summary>
         public IEnumerator<T> GetEnumerator()
         {
             SinglyNode<T> current = top;

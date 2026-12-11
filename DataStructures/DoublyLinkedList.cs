@@ -4,7 +4,6 @@ using System.Collections.Generic;
 
 namespace BankAccountManagementSystem.DataStructures
 {
-    /// <summary>Node of a doubly linked list (has Prev and Next).</summary>
     public class DoublyNode<T>
     {
         public T Data;
@@ -17,12 +16,6 @@ namespace BankAccountManagementSystem.DataStructures
         }
     }
 
-    /// <summary>
-    /// Generic doubly linked list (Module 4).
-    /// Used for the transaction history: new transactions are appended at the tail in O(1),
-    /// the last one can be removed in O(1) (undo), and the history can be browsed
-    /// forward and backward from any node.
-    /// </summary>
     public class DoublyLinkedList<T> : IEnumerable<T>
     {
         private DoublyNode<T> first;
@@ -139,7 +132,7 @@ namespace BankAccountManagementSystem.DataStructures
             Count = 0;
         }
 
-        /// <summary>Walks the list from the newest element to the oldest.</summary>
+        /// Walks the list from the newest element to the oldest.
         public IEnumerable<T> Backward()
         {
             DoublyNode<T> current = last;

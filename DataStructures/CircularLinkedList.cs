@@ -4,15 +4,11 @@ using System.Collections.Generic;
 
 namespace BankAccountManagementSystem.DataStructures
 {
-    /// <summary>
-    /// Generic circular singly linked list (Module 4).
-    /// The last node points back to the first one, so Next() can rotate forever.
-    /// Used to assign teller counters in round-robin order.
-    /// </summary>
+   
     public class CircularLinkedList<T> : IEnumerable<T>
     {
-        private SinglyNode<T> tail;      // tail.Next is the head
-        private SinglyNode<T> current;   // rotation pointer
+        private SinglyNode<T> tail;      
+        private SinglyNode<T> current;   
 
         public int Count { get; private set; }
 
@@ -22,7 +18,7 @@ namespace BankAccountManagementSystem.DataStructures
             SinglyNode<T> node = new SinglyNode<T>(item);
             if (tail == null)
             {
-                node.Next = node;        // a single node points to itself
+                node.Next = node;        
                 tail = node;
                 current = node;
             }
@@ -35,7 +31,6 @@ namespace BankAccountManagementSystem.DataStructures
             Count++;
         }
 
-        /// <summary>Returns the item under the pointer and moves the pointer forward (wraps around). O(1)</summary>
         public T Next()
         {
             if (current == null)
@@ -46,7 +41,6 @@ namespace BankAccountManagementSystem.DataStructures
             return data;
         }
 
-        /// <summary>Looks at the item the next call to Next() will return.</summary>
         public T Peek()
         {
             if (current == null)
@@ -54,7 +48,6 @@ namespace BankAccountManagementSystem.DataStructures
             return current.Data;
         }
 
-        /// <summary>One full turn around the circle, starting at the head.</summary>
         public IEnumerator<T> GetEnumerator()
         {
             if (tail == null)

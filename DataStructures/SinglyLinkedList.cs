@@ -4,7 +4,6 @@ using System.Collections.Generic;
 
 namespace BankAccountManagementSystem.DataStructures
 {
-    /// <summary>Node of a singly linked list.</summary>
     public class SinglyNode<T>
     {
         public T Data;
@@ -17,11 +16,6 @@ namespace BankAccountManagementSystem.DataStructures
         }
     }
 
-    /// <summary>
-    /// Generic singly linked list (Module 4).
-    /// Used by the bank to store customers and accounts, so the system has no fixed size limit.
-    /// AddLast is O(1) because a tail pointer is kept; search/remove are O(n).
-    /// </summary>
     public class SinglyLinkedList<T> : IEnumerable<T>
     {
         private SinglyNode<T> head;
@@ -119,24 +113,20 @@ namespace BankAccountManagementSystem.DataStructures
             return false;
         }
 
-        // ---------- Recursive operations (Module 6) ----------
-
-        /// <summary>Recursive search: checks the node, then recurses on the rest of the list.</summary>
-        public T FindRecursive(Predicate<T> match)
+                public T FindRecursive(Predicate<T> match)
         {
             return FindRecursive(head, match);
         }
 
         private static T FindRecursive(SinglyNode<T> node, Predicate<T> match)
         {
-            if (node == null)                 // base case: end of list, not found
+            if (node == null)                
                 return default(T);
-            if (match(node.Data))             // base case: found
+            if (match(node.Data))             
                 return node.Data;
             return FindRecursive(node.Next, match);
         }
 
-        /// <summary>Recursive sum of a decimal value (for example the total of all balances).</summary>
         public decimal SumRecursive(Func<T, decimal> selector)
         {
             return SumRecursive(head, selector);
@@ -144,12 +134,11 @@ namespace BankAccountManagementSystem.DataStructures
 
         private static decimal SumRecursive(SinglyNode<T> node, Func<T, decimal> selector)
         {
-            if (node == null)                 // base case
+            if (node == null)                 
                 return 0m;
             return selector(node.Data) + SumRecursive(node.Next, selector);
         }
 
-        /// <summary>Recursive count of the elements that satisfy a condition.</summary>
         public int CountRecursive(Predicate<T> match)
         {
             return CountRecursive(head, match);

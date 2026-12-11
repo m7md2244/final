@@ -4,12 +4,7 @@ using System.Collections.Generic;
 
 namespace BankAccountManagementSystem.DataStructures
 {
-    /// <summary>
-    /// Generic priority queue built on a sorted linked list.
-    /// A higher priority number is served first; items with the same priority keep
-    /// first-come-first-served order. Used for the teller queue (Normal / Priority / VIP customers).
-    /// Enqueue is O(n) (sorted insertion), Dequeue and Peek are O(1).
-    /// </summary>
+   
     public class LinkedPriorityQueue<T> : IEnumerable<T>
     {
         private class PriorityNode
@@ -71,7 +66,7 @@ namespace BankAccountManagementSystem.DataStructures
             return front.Data;
         }
 
-        /// <summary>Enumerates in the order the items will be served.</summary>
+        /// Enumerates in the order the items will be served.
         public IEnumerator<T> GetEnumerator()
         {
             PriorityNode current = front;

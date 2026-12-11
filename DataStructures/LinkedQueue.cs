@@ -4,11 +4,7 @@ using System.Collections.Generic;
 
 namespace BankAccountManagementSystem.DataStructures
 {
-    /// <summary>
-    /// Generic queue (FIFO) built on linked nodes (Module 5).
-    /// Used for the "recent activity" feed: new events are enqueued and the oldest is dequeued
-    /// when the feed is full. Enqueue and Dequeue are O(1).
-    /// </summary>
+    
     public class LinkedQueue<T> : IEnumerable<T>
     {
         private SinglyNode<T> front;
@@ -64,7 +60,7 @@ namespace BankAccountManagementSystem.DataStructures
             Count = 0;
         }
 
-        /// <summary>Enumerates from the front (oldest) to the rear (newest).</summary>
+        /// Enumerates from the front (oldest) to the rear (newest).
         public IEnumerator<T> GetEnumerator()
         {
             SinglyNode<T> current = front;
